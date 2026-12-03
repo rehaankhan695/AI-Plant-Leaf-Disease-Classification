@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlantCare AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><b>PlantCare AI</b><a href="#home">Home</a><a href="#detect">Detect</a><a href="#library">Library</a><a href="#dashboard">Dashboard</a><a href="#agribot">AgriBot</a></nav>
+<main>
+<section class="view" id="home">
+ <div class="hero"><div>
+  <h1>Detect Plant Diseases. Protect Your Harvest.</h1>
+  <p style="color:var(--mut);max-width:48ch">Upload a photo of a leaf and a trained convolutional neural network checks it against known healthy and diseased patterns in seven crops, then shows what the disease is and how to manage it.</p>
+  <p><a class="btn" href="#detect">Get started</a> <a class="btn alt" href="#library">Browse diseases</a></p></div>
+  <svg class="leaf" viewBox="0 0 300 300" role="img" aria-label="Illustration of a green leaf"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc27c"/><stop offset="1" stop-color="#0d3b22"/></linearGradient></defs><path d="M150 20C60 70 30 170 150 280C270 170 240 70 150 20Z" fill="url(#lg)"/><path d="M150 40V270M150 110L100 150M150 150L205 105M150 195L98 225M150 220L200 180" stroke="#eef4ea" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="195" cy="150" r="14" fill="#b7791f" opacity=".85"/></svg>
+ </div>
+ <h2>How it works</h2>
+ <div class="grid" style="margin-bottom:2rem"><div class="card"><h3>1. Upload</h3>Add a clear photo of a single leaf from your device or camera.</div><div class="card"><h3>2. Analyze</h3>The CNN runs on your device and scores each known class.</div><div class="card"><h3>3. Act</h3>Read symptoms, prevention and management advice for the result.</div></div>
+ <h2>Supported crops</h2>
+ <div class="card" id="crops"></div>
+ <p id="mstat2" class="card" style="margin-top:1rem"></p>
+</section>
+
+<section class="view" id="detect">
+ <h2>Analyze a leaf</h2>
+ <p id="mstat" class="card"></p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="card"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop a leaf image"><div id="prev">Drop a leaf image here or tap to choose</div></div>
+   <input type="file" id="file" accept="image/*" hidden><input type="file" id="cam" accept="image/*" capture="environment" hidden>
+   <p><button class="btn" id="go" disabled>Analyze leaf</button> <button class="btn alt" id="camb">Use camera</button></p></div>
+  <div class="card res" id="res"><p style="color:var(--mut)">Results appear here. Predictions come only from the trained model, never from placeholders.</p></div>
+ </div>
+</section>
+
+<section class="view" id="library">
+ <h2>Disease library</h2>
+ <p><input id="q" type="search" placeholder="Search disease or crop" aria-label="Search library"> <select id="cf" aria-label="Filter by crop"></select></p>
+ <div class="grid" id="lib"></div>
+</section>
+
+<section class="view" id="dashboard">
+ <h2>Your dashboard</h2>
+ <div class="grid" id="stats"></div>
+ <p style="margin-top:1rem"><input id="hq" type="search" placeholder="Search history" aria-label="Search history"> <select id="hf" aria-label="Filter status"><option value="">All</option><option>Healthy</option><option>Diseased</option></select> <button class="btn alt" id="clr">Clear history</button></p>
+ <div class="grid" id="hist"></div>
+</section>
+
+<section class="view" id="agribot">
+ <h2>AgriBot</h2>
+ <p style="color:var(--mut)">AgriBot answers from the disease library on this site. It is educational, not a diagnosis. For serious crop loss, ask a local agricultural extension officer.</p>
+ <div class="card"><div class="chat" id="chat" aria-live="polite"><div class="m">Hi, I am AgriBot. Ask about a disease, a symptom or crop care.</div></div>
+ <p><input id="ci" placeholder="e.g. What causes late blight?" style="width:70%"> <button class="btn" id="cs">Ask</button></p></div>
+</section>
+</main>
+<script src="script.js"></script></body></html>
